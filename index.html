@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The First Channel Profitability Map — Caleb Boxx</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0805;--bg-2:#110e0a;--surface:#1a160f;--line:rgba(201,151,58,.15);--text:#f8f3e8;--muted:#a69885;--gold:#c9973a;--gold-2:#e2b96a;--gold-3:#f0d79a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(201,151,58,.025) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-30%;right:-10%;width:70%;height:80%;background:radial-gradient(circle,rgba(201,151,58,.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{padding:24px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,8,5,.94);backdrop-filter:blur(14px);z-index:100}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-cta{padding:10px 22px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+section{padding:80px 0}
+.hero{padding:90px 0 60px;text-align:center}
+.eyebrow{display:inline-block;padding:6px 16px;background:rgba(201,151,58,.1);border:1px solid rgba(201,151,58,.3);border-radius:24px;font-size:12px;font-weight:600;color:var(--gold-2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:24px}
+h1{font-size:clamp(40px,5.5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 50%,var(--gold-2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(28px,3.8vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+h3{font-size:20px;font-weight:700;margin-bottom:8px}
+p{color:var(--muted);font-size:17px;max-width:680px}
+.hero p{font-size:19px;margin:0 auto 32px}
+.vsl-box{max-width:780px;margin:40px auto;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:900px;margin:50px auto;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{text-align:center}
+.stat-num{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-top:6px}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.problem-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px}
+.problem-card h3{color:var(--text)}
+.problem-card p{font-size:15px}
+.framework{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.fw-card{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;padding:36px}
+.fw-card .num{font-family:monospace;color:var(--gold);font-size:13px;letter-spacing:.15em;margin-bottom:16px}
+.fw-card h3{margin-bottom:12px}
+.fw-card p{font-size:15px}
+.lead-capture{background:linear-gradient(135deg,rgba(201,151,58,.08) 0%,rgba(226,185,106,.03) 100%);border:1px solid rgba(201,151,58,.25);border-radius:24px;padding:60px;text-align:center;margin:40px 0}
+.lead-capture form{display:flex;gap:12px;max-width:520px;margin:32px auto 0;flex-wrap:wrap;justify-content:center}
+.lead-capture input{flex:1;min-width:240px;padding:16px 20px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:15px}
+.lead-capture button{padding:16px 32px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}
+.proof{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:40px;margin-top:32px}
+.proof blockquote{font-size:18px;color:var(--text);font-style:italic;margin-bottom:20px}
+.proof cite{font-size:14px;color:var(--gold-2);font-style:normal}
+.offer{background:linear-gradient(135deg,rgba(201,151,58,.08) 0%,rgba(226,185,106,.03) 100%);border:1px solid rgba(201,151,58,.3);border-radius:20px;padding:60px;text-align:center;margin:40px 0}
+.offer h2{margin-bottom:14px}
+.offer .price-hint{font-size:14px;color:var(--muted);margin:24px auto;max-width:480px}
+.cta-primary{display:inline-block;padding:18px 40px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(201,151,58,.3);margin-top:20px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;padding:24px 28px}
+.faq-item h3{font-size:17px;margin-bottom:8px;color:var(--text)}
+.faq-item p{font-size:15px}
+.footer{padding:60px 0;border-top:1px solid var(--line);text-align:center}
+.footer p{margin:0 auto;font-size:14px}
+.footer a{color:var(--gold-2);text-decoration:none}
+@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr)}.problem-grid,.framework{grid-template-columns:1fr}.offer,.lead-capture{padding:40px 24px}section{padding:60px 0}}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style></head><body>
+<nav><div class="container nav-inner"><div class="logo">YOUTUBE AUTOMATION × AG1</div><a href="#apply" class="nav-cta">Apply Now</a></div></nav>
+
+<section class="hero"><div class="container">
+<div class="eyebrow reveal">THE FIRST CHANNEL PROFITABILITY MAP</div>
+<h1 class="reveal">Most Aspiring Automators Quit At Month Two.<br>The Reason Isn't The <em>Algorithm</em>.</h1>
+<p class="reveal">It's that they picked the wrong niche. The 5-Day Challenge maps the right one for your capital, time, and target income. Free entry. No upsell on this page.</p>
+<div class="vsl-box reveal">[ VSL · 6-8 min · Caleb on camera ]</div>
+<div class="stats reveal">
+<div class="stat"><div class="stat-num">$20M+</div><div class="stat-label">Student Channel Revenue</div></div>
+<div class="stat"><div class="stat-num">679K</div><div class="stat-label">Instagram Audience</div></div>
+<div class="stat"><div class="stat-num">100M+</div><div class="stat-label">Subs On Channels Worked With</div></div>
+<div class="stat"><div class="stat-num">5 Days</div><div class="stat-label">Free Challenge Entry</div></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="eyebrow reveal">THE GAP</div>
+<h2 class="reveal">Why Most Channels Never Become Profitable</h2>
+<p class="reveal">Three things kill channels before they start. None of them are about the algorithm.</p>
+<div class="problem-grid reveal">
+<div class="problem-card"><h3>Wrong Niche</h3><p>Low RPM, soft search demand, or competitive landscape too tight for a new channel. Pick wrong and the math never works no matter how good the videos are.</p></div>
+<div class="problem-card"><h3>Wrong Production Model</h3><p>DIY when you can't sustain the time. Hybrid when you can't manage contractors. Hands-off when you don't have the capital. Picking wrong burns 3-6 months.</p></div>
+<div class="problem-card"><h3>Wrong Cadence</h3><p>Daily uploads when the niche needs weekly. Weekly when it needs daily-plus. Cadence isn't preference. It's niche-specific math.</p></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="eyebrow reveal">THE METHOD</div>
+<h2 class="reveal">Three Things That Move The Needle</h2>
+<div class="framework reveal">
+<div class="fw-card"><div class="num">01 · NICHE</div><h3>RPM-Driven Selection</h3><p>Pick niche based on RPM tier (revenue per thousand views), search demand, and competitive landscape. Mid-tier finance, history, or psychology channels hit $4-$8 RPM. Premium niches hit $12-$18.</p></div>
+<div class="fw-card"><div class="num">02 · CADENCE</div><h3>Algorithm-Aligned Posting</h3><p>2-3 videos per week for most niches. Daily for trending. Weekly for long-form. Match the cadence to what the algorithm rewards in your specific niche.</p></div>
+<div class="fw-card"><div class="num">03 · REINVESTMENT</div><h3>Profits Compound At Month 4</h3><p>The first 3 months are an investment. Month 4-7 the channel turns profitable. Profits go back into better thumbnails, better scripts, eventually a second channel. Compounding starts here.</p></div>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="lead-capture reveal">
+<div class="eyebrow">FREE 5-DAY CHALLENGE</div>
+<h2>The First Channel Profitability Map</h2>
+<p style="margin:0 auto 8px;max-width:560px">Five days. Daily emails plus daily video lessons. By day 5 you'll have a niche selected with the RPM table, a content concept drafted, and a production model decided.</p>
+<form>
+<input type="email" placeholder="Your best email" required>
+<button type="submit">Join The 5-Day Challenge</button>
+</form>
+<p style="font-size:13px;margin-top:20px;color:var(--muted)">No spam. 5 days of training + post-challenge follow-up. Unsubscribe anytime.</p>
+</div>
+
+<div class="proof reveal">
+<blockquote>"I'd been watching YouTube Automation content for a year and never picked a niche. The 5-Day Challenge mapped the RPM tiers for me. Picked finance-for-beginners on day 3, launched the channel two weeks later. Hit $4K/month in month five."</blockquote>
+<cite>— Marcus T., Inner Circle alumnus</cite>
+</div>
+</div></section>
+
+<section id="apply"><div class="container">
+<div class="offer reveal">
+<div class="eyebrow">INNER CIRCLE</div>
+<h2>If You Want To Compress The Timeline</h2>
+<p style="margin:0 auto 8px;max-width:560px">Inner Circle compresses the first profitable channel from 6-7 months to 90 days through done-with-you niche selection, the same script and thumbnail templates that have generated $20M+ across student channels, weekly group coaching, and direct contractor access.</p>
+<p class="price-hint">Application required. Investment is meaningful. Best fit for operators who have completed the 5-Day Challenge, picked a niche, and have $3-$10K ready to deploy.</p>
+<a href="https://www.calebboxx.com/programs2" class="cta-primary">Apply For Inner Circle →</a>
+</div>
+</div></section>
+
+<section><div class="container">
+<div class="eyebrow reveal">FAQ</div>
+<h2 class="reveal">Common Questions</h2>
+<div class="faq-item reveal"><h3>How is Inner Circle different from Automate Channels?</h3><p>Automate Channels is the $597 self-paced course. Inner Circle adds weekly coaching, mastermind community, contractor network, and done-with-you niche and channel setup.</p></div>
+<div class="faq-item reveal"><h3>How much capital do I need to start?</h3><p>Self-paced (Automate Channels): $500-$1,000 for tools and contractors. Inner Circle: $3-$10K to deploy on niche selection, contractors, and channel build. DFY: $10K+ for white-glove team management.</p></div>
+<div class="faq-item reveal"><h3>How long until my channel is profitable?</h3><p>Self-paced average is 6-7 months to first $1K month. Inner Circle compresses this to 90 days because the niche selection and template access remove most beginner mistakes.</p></div>
+<div class="faq-item reveal"><h3>What does the investment look like?</h3><p>Discussed on the call after application. Specific to tier and stage. Not low-ticket, not retail.</p></div>
+</div></section>
+
+<footer class="footer"><div class="container"><p>Built by <a href="https://andreicopy.net">AG1 Consulting</a> · <a href="mailto:info@andreicopy.net">info@andreicopy.net</a> · April 2026</p></div></footer>
+<script>const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));</script>
+</body></html>
